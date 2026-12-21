@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía hídrica Paso de la Patria</title>
+<meta name="claude:search" content="Guía interactiva ante emergencias hídricas de Paso de la Patria: qué hacer antes, durante y después de lluvias intensas y crecidas del río Paraná. Menú con una opción por cada página de la guía, teléfonos útiles, mapa del día y ficha familiar. Ilustrada, para celular.">
+<meta name="theme-color" content="#203f5e">
+<meta name="apple-mobile-web-app-title" content="Guía hídrica">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo lenguaje visual que la guía impresa. Navy base, color por etapa (Antes azul, Durante naranja, Después verde). Una pantalla por página de la guía. */
+:root{--navy:#203f5e;--ink:#1d3350;--mute:#4e6178;--red:#b5222f;--orange:#c4622d;--blue:#2b5a8e;--green:#4a6b66;--yellow:#f2c14e;--line:#dbe3ee;--card:#fff;--bg:#edf2fa;--tone:#2b5a8e;--tone-ink:#fff;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--font);padding-bottom:calc(70px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+body[data-tone=antes]{--bg:#edf2fa;--tone:#2b5a8e;--tone-ink:#fff}
+body[data-tone=durante]{--bg:#fcf1e8;--tone:#c4622d;--tone-ink:#fff}
+body[data-tone=familias]{--bg:#fdf3e0;--tone:#f2c14e;--tone-ink:#203f5e}
+body[data-tone=despues]{--bg:#edf3f1;--tone:#4a6b66;--tone-ink:#fff}
+body[data-tone=info]{--bg:#edf2fa;--tone:#2b5a8e;--tone-ink:#fff}
+body[data-tone=visit]{--bg:#fcf1e8;--tone:#c4622d;--tone-ink:#fff}
+body[data-tone=inicio]{--bg:#f1f4fa}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+b,strong{font-weight:800}
+</style>
+</head>
+<body data-tone="inicio">
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.bar button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.bar .t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;opacity:.95}
+.foot911{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--navy);color:#fff;padding:9px 16px calc(9px + env(safe-area-inset-bottom));border-top:3px solid var(--red)}
+.foot911 .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.foot911 span{flex:1;font-size:13px;font-weight:700;line-height:1.25}
+.foot911 a{background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 16px;min-height:42px;display:flex;align-items:center}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <button id="back" type="button" hidden>← Menú</button>
+    <div class="t" id="hdr">Guía ante emergencias hídricas · Paso de la Patria</div>
+  </div>
+</header>
+<div class="foot911"><div class="wrap"><span>Ante una emergencia, llamá al 911.</span><a href="tel:911">Llamar 911</a></div></div>
+
+<style>
+.pg{padding:20px 0 12px}
+.kick{display:inline-block;background:var(--tone);color:var(--tone-ink);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:12px}
+.ti{font-weight:800;text-transform:uppercase;line-height:1.08;font-size:clamp(28px,8.6vw,42px);letter-spacing:-.01em;margin-bottom:14px}
+.ti span{display:block;width:fit-content;max-width:100%}
+.ti .l1{color:var(--navy)}
+.ti .l2{background:var(--tone);color:var(--tone-ink);padding:2px 12px 4px;margin:2px 0 0 -4px;transform:rotate(-1.2deg)}
+.intro{font-weight:600;color:var(--navy);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--cc,var(--tone));border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2,.card h3{font-size:17px;font-weight:800;line-height:1.2;color:var(--cc,var(--navy));margin-bottom:6px}
+.card.plain{border-top-width:1px}
+.card.line{background:#fff;border:1.5px solid var(--cc,var(--orange));border-top-width:1.5px}
+.dark{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dark .lb{color:var(--yellow)}
+.lb{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.box{border-radius:12px;padding:14px 16px;margin-bottom:12px;color:#fff;background:var(--cb,var(--orange))}
+.box .lb{opacity:.92}
+.cb{--cc:var(--blue)}.co{--cc:var(--orange)}.cg{--cc:var(--green)}.cr{--cc:var(--red)}.cy{--cc:#d9a21b}
+.grid3{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:600px){.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr!important}}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+.im{display:block;border-radius:12px;overflow:hidden;margin:0 auto 14px;background:var(--ib,#fff);max-width:100%}
+.im img{display:block;width:100%;height:auto}
+.im.s{max-width:300px}
+.im.m{max-width:420px}
+.num{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.num i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cn,var(--tone));color:var(--tone-ink);font-style:normal;font-weight:800;display:grid;place-items:center;font-size:15px}
+.num>div{flex:1;min-width:0}
+.pgl{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.endb{background:var(--navy);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:12px 16px;margin:18px 0 0;text-align:center}
+.endb a{color:#fff}
+ul.b{list-style:none;padding:0}
+ul.b li{position:relative;padding-left:22px;margin-bottom:8px}
+ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--cb,var(--tone))}
+.sep{margin:22px 0 0;border:0;border-top:2px dashed var(--line)}
+</style>
+
+<main class="wrap">
+
+<!-- ===== INICIO (páginas 1 y 2) ===== -->
+<section class="pg" id="inicio" data-tone="inicio" data-hdr="Guía ante emergencias hídricas · Paso de la Patria">
+<style>
+.cover{position:relative;overflow:hidden;border-radius:16px;background:var(--navy) url(img-cover.jpg) center/cover;color:#fff;padding:22px 18px 18px;margin-bottom:16px;min-height:330px;display:flex;flex-direction:column}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,63,94,.9) 0%,rgba(32,63,94,.72) 55%,rgba(32,63,94,.55) 100%)}
+.cover>*{position:relative}
+.cover .pp{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--yellow)}
+.cover h1{font-size:clamp(32px,10vw,46px);font-weight:800;line-height:1.05;text-transform:uppercase;margin:6px 0 10px}
+.cover h1 em{font-style:normal;background:var(--yellow);color:var(--navy);padding:0 10px;display:inline-block;transform:rotate(-1.2deg)}
+.cover p{font-weight:600;font-size:15px;max-width:30em}
+.cover .pills{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cover .pills span{font-size:10px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:4px;color:#fff}
+.cover .pills time{margin-left:auto;color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cover .who{margin-top:12px;font-size:13px;font-weight:600}
+.urg{margin-bottom:16px}
+.urg .tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:4px 12px;border-radius:4px;margin-bottom:8px}
+.urg h2{font-size:clamp(26px,8vw,38px);font-weight:800;text-transform:uppercase;line-height:1.08;color:var(--navy);margin-bottom:12px}
+.urg h2 em{font-style:normal;background:var(--red);color:#fff;padding:0 10px;display:inline-block;transform:rotate(-1.2deg)}
+.urg .card{--cc:var(--red);border-top-width:1px;border-radius:14px}
+.urg .card .n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.urg .card b{display:block;font-size:16px;color:var(--navy);margin-bottom:4px}
+.urg .card span{font-size:14px;color:var(--mute)}
+.phones{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;min-height:48px}
+.trow:last-of-type{border-bottom:0}
+.trow .n{font-weight:800;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
+.trow.em{background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;border-bottom:0;margin-bottom:4px;font-size:17px}
+.trow.em .n{font-size:26px}
+.small{font-size:12px;color:var(--mute);margin-top:8px}
+.qrc{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qrc img{width:130px;height:130px;border-radius:10px;background:#fff}
+.qrc .tx{flex:1;min-width:180px}
+.qrc .lb{color:var(--yellow)}
+.qrc b{font-size:20px;line-height:1.2;display:block;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 16px;min-height:48px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.nv{background:var(--navy)}
+.idx{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:20px 0 10px}
+.cols3{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:600px){.cols3{grid-template-columns:repeat(3,1fr)}}
+.col{background:#fff;border:1px solid var(--line);border-top:6px solid var(--cc);border-radius:12px;padding:6px 14px 8px}
+.col h3{font-size:18px;font-weight:800;color:var(--cc);margin:8px 0 4px}
+.col a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 0;border-top:1px solid var(--line);min-height:48px;align-items:center}
+.col a:first-of-type{border-top:0}
+.col a span{color:var(--cc);font-weight:800;font-size:13px;flex:none}
+.acerca{margin:22px 0 6px;text-align:center;font-size:13px}
+</style>
+  <div class="cover">
+    <div class="pp">PASO DE LA PATRIA</div>
+    <h1>Guía ante <em>emergencias</em> hídricas</h1>
+    <p>Qué hacer antes, durante y después de lluvias intensas y crecidas del río Paraná.</p>
+    <div class="pills"><span style="background:#2b5a8e">ANTES</span><span style="background:#c4622d">DURANTE</span><span style="background:#4a6b66">DESPUÉS</span><time>Actualizada el 15 de diciembre de 2026</time></div>
+    <div class="who">Para vecinos, familias y quienes visitan el Paso.</div>
+  </div>
+
+  <div class="urg">
+    <span class="tag">LO URGENTE</span>
+    <h2>Si estás apurado, <em>leé esto</em></h2>
+    <div class="grid3">
+      <div class="card"><div class="n">1</div><b>No cruces calles con agua.</b><span>Ni a pie ni en auto. Puede haber corriente, pozos o cables.</span></div>
+      <div class="card"><div class="n">2</div><b>No toques defensas, cierres ni vallas.</b><span>Están para cuidar a todos. Si ves algo dañado, avisá.</span></div>
+      <div class="card"><div class="n">3</div><b>Si te indican evacuar, salí sin demora.</b><span>Llevá lo esencial (<a class="pgl" href="#lo-esencial">página 4</a>) y seguí las indicaciones.</span></div>
+    </div>
+  </div>
+
+  <div class="phones">
+    <span class="lb" style="color:var(--red)">TELÉFONOS ÚTILES</span>
+    <a class="trow em" href="tel:911"><span>Emergencias</span><span class="n">911</span></a>
+    <a class="trow" href="tel:3794559801"><span>Bomberos</span><span class="n">3794-559801</span></a>
+    <a class="trow" href="tel:3794494005"><span>Prefectura</span><span class="n">3794-494005</span></a>
+    <a class="trow" href="tel:107"><span>Emergencias médicas</span><span class="n">107</span></a>
+    <a class="trow" href="tel:3794494385"><span>Hospital Cicconetti</span><span class="n">3794-494385</span></a>
+    <a class="trow" href="tel:3794562547"><span>Atención al Vecino</span><span class="n">3794-562547</span></a>
+    <a class="trow" href="tel:3795035652"><span>Desarrollo Humano</span><span class="n">3795-035652</span></a>
+    <a class="trow" href="tel:3794494300"><span>Municipalidad</span><span class="n">379 449-4300</span></a>
+  </div>
+
+  <div class="qrc">
+    <img src="img-qr.png" alt="Código QR del mapa del día y la guía completa">
+    <div class="tx"><span class="lb">ESCANEÁ</span><b>Mapa del día y guía completa</b>
+      <a class="btn" href="https://drive.google.com/drive/folders/1WE60zHjfgHFK8dkROgP9ciCwWD-sLuF3" target="_blank" rel="noopener">Abrir carpeta</a></div>
+  </div>
+
+  <div class="idx">En esta guía · Tocá un título para ir a esa página</div>
+  <div class="cols3">
+    <div class="col" style="--cc:#2b5a8e"><h3>Antes</h3>
+      <a href="#quien-avisa">Quién avisa y cuándo <span>3</span></a>
+      <a href="#lo-esencial">Lo esencial, a mano <span>4</span></a>
+      <a href="#casa-y-patio">La casa y el patio <span>5</span></a></div>
+    <div class="col" style="--cc:#c4622d"><h3>Durante</h3>
+      <a href="#seguridad">La seguridad va primero <span>6</span></a>
+      <a href="#defensas">Defensas y desagües <span>7</span></a>
+      <a href="#mapa-del-dia">Calles cortadas y mapa <span>8</span></a>
+      <a href="#residuos-durante">Residuos, ramas y poda <span>9</span></a>
+      <a href="#fauna">Fauna y mascotas <span>10</span></a></div>
+    <div class="col" style="--cc:#4a6b66"><h3>Después</h3>
+      <a href="#familias">Familias <span>11</span></a>
+      <a href="#volver-seguro">Volver seguro <span>13</span></a>
+      <a href="#residuos-despues">Residuos después del agua <span>14</span></a>
+      <a href="#salud">Salud <span>15</span></a>
+      <a href="#contactos">Contactos <span>17</span></a>
+      <a href="#visitantes">Visitantes <span>18</span></a></div>
+  </div>
+  <div class="endb">Ante una emergencia, llamá al 911.</div>
+  <p class="acerca"><a href="#acerca">Acerca de esta app</a></p>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="pg" id="quien-avisa" hidden data-tone="antes" data-hdr="Antes · ¿Quién avisa y cuándo?">
+  <span class="kick">ANTES</span>
+  <h1 class="ti"><span class="l1">¿Quién avisa</span><span class="l2">y cuándo?</span></h1>
+  <span class="im s" style="--ib:#f8f9fb"><img src="img-notif.jpg" alt="" loading="lazy"></span>
+  <p class="intro">En una crecida circula mucha información. Antes de actuar o de compartir un mensaje, fijate <b>quién lo publica</b> y <b>de qué fecha es</b>.</p>
+  <div class="card co"><b style="color:var(--navy)">Si no viene de la Municipalidad o de un organismo oficial, no es un aviso oficial.</b><p style="margin-top:6px;font-size:15px">Un mensaje "reenviado muchas veces" puede ser viejo o falso: buscá la fuente antes de compartirlo.</p></div>
+  <div class="grid3">
+    <div class="card co"><h3>¿Quién lo emite?</h3><p>Los avisos sobre tu zona, servicios y evacuaciones los da la <b>Municipalidad</b> junto con las fuerzas de seguridad. Pronósticos y alertas: <b>Servicio Meteorológico Nacional</b>.</p></div>
+    <div class="card cg"><h3>¿De qué fecha es?</h3><p>Una indicación de hace unos días puede haber cambiado. <b>Buscá la publicación más reciente.</b></p></div>
+    <div class="card cb"><h3>¿Recomendación o medida?</h3><p>Las recomendaciones de esta guía sirven siempre. Las medidas, como <b>un corte de calle o la suspensión de un servicio</b>, son temporales.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card line co"><span class="lb" style="color:var(--orange)">ORGANIZATE CON ALGUIEN</span><p>Acordá con familiares o vecinos un contacto de confianza y cómo van a avisarse. Si en tu casa vive alguien que necesita ayuda para moverse, como una persona mayor o con discapacidad, <b>pensá desde ahora cómo acompañarla y avisalo a la Municipalidad</b>.</p></div>
+    <div class="card line co"><span class="lb" style="color:var(--orange)">SI NO ESTÁS VIVIENDO EN EL PASO</span><p>Si tenés una casa de fin de semana, pedile a alguien de confianza que la mire, <b>siempre sin entrar al agua ni a calles cortadas</b>. Para retirar pertenencias se pide documentación (<a class="pgl" href="#volver-seguro">página 13</a>).</p></div>
+  </div>
+  <div class="endb">Los avisos oficiales se publican en @municipalidadpasodelapatria.</div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="pg" id="lo-esencial" hidden data-tone="antes" data-hdr="Antes · Lo esencial, a mano">
+<style>
+.es{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--cc);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.es button{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--cc);background:#fff;color:#fff;font-weight:800;font-size:22px;line-height:1;display:grid;place-items:center;padding:0}
+.es button[aria-pressed=true]{background:var(--cc)}
+.es b{display:block;color:var(--cc);font-size:17px}
+.es p{font-size:15px;line-height:1.35}
+.es.done{background:#f3faf5}
+</style>
+  <span class="kick">ANTES</span>
+  <h1 class="ti"><span class="l1">Lo esencial,</span><span class="l2">listo y a mano</span></h1>
+  <p class="intro">Si tu casa puede verse afectada, prepará con tiempo lo que vas a necesitar si tenés que salir rápido o si se cortan los servicios.</p>
+  <p class="small" style="margin:-6px 0 12px">Tocá el círculo de cada elemento cuando ya lo tengas. Queda guardado en este celular.</p>
+  <div class="es" style="--cc:#2b5a8e"><button type="button" data-k="doc" aria-pressed="false" aria-label="Ya lo tengo: Documentación protegida"></button><div><b>Documentación protegida</b><p>DNI y papeles de la vivienda en una bolsa con cierre. Los vas a necesitar para trámites y para retirar pertenencias.</p></div></div>
+  <div class="es" style="--cc:#b5222f"><button type="button" data-k="med" aria-pressed="false" aria-label="Ya lo tengo: Medicación habitual"></button><div><b>Medicación habitual</b><p>La que ya usás, con sus indicaciones.</p></div></div>
+  <div class="es" style="--cc:#3b8ec0"><button type="button" data-k="agua" aria-pressed="false" aria-label="Ya lo tengo: Agua potable"></button><div><b>Agua potable</b><p>En recipientes cerrados.</p></div></div>
+  <div class="es" style="--cc:#c4622d"><button type="button" data-k="alim" aria-pressed="false" aria-label="Ya lo tengo: Alimentos"></button><div><b>Alimentos</b><p>Que no necesiten heladera ni cocción.</p></div></div>
+  <div class="es" style="--cc:#d9a21b"><button type="button" data-k="lin" aria-pressed="false" aria-label="Ya lo tengo: Linterna"></button><div><b>Linterna</b><p>Y pilas de repuesto.</p></div></div>
+  <div class="es" style="--cc:#4a6b66"><button type="button" data-k="cel" aria-pressed="false" aria-label="Ya lo tengo: Celular cargado"></button><div><b>Celular cargado</b><p>Con cargador o batería externa. Es tu vía de contacto: cargalo cuando haya luz y agendá los teléfonos de la <a class="pgl" href="#contactos">página 17</a>.</p></div></div>
+  <div class="box" style="--cb:#c4622d"><span class="lb">IMPORTANTE</span>Tener todo preparado <b>no significa que sea seguro quedarse</b>. Si las autoridades indican evacuar, hacelo sin demora.</div>
+  <div class="endb">Agendá los teléfonos útiles de la <a class="pgl" href="#contactos">página 17</a>.</div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="pg" id="casa-y-patio" hidden data-tone="antes" data-hdr="Antes · La casa y el patio">
+  <span class="kick">ANTES</span>
+  <h1 class="ti"><span class="l1">Que el agua</span><span class="l2">no se lleve nada</span></h1>
+  <span class="im m" style="--ib:#eef3f9"><img src="img-casa.jpg" alt="" loading="lazy"></span>
+  <div class="num"><i>1</i><div><b>Guardá lo que pueda ser arrastrado.</b> Macetas, baldes, envases, sillas y muebles livianos. Si el agua o el viento los mueven, terminan en zanjas o golpean otras casas. Hacelo con tiempo, nunca con agua en la calle.</div></div>
+  <div class="num"><i>2</i><div><b>Elevá tus pertenencias.</b> Subí muebles, electrodomésticos chicos, ropa y papeles a lugares altos, solo si podés hacerlo sin exponerte. Antes de salir, cortá la luz y el gas únicamente si el tablero y el piso están secos.</div></div>
+  <div class="num"><i>3</i><div><b>Resguardá productos y residuos.</b> Combustibles, venenos, productos de limpieza y agroquímicos van en alto, bien cerrados y lejos del agua. Las bolsas de residuos, siempre cerradas.</div></div>
+  <div class="num"><i>4</i><div><b>Ordená el patio.</b> Retirá escombros, pastizales y residuos acumulados, y da vuelta tachos, baldes y recipientes: juntan agua y sirven de refugio a animales. Ordenar no significa podar (<a class="pgl" href="#residuos-durante">página 9</a>).</div></div>
+  <div class="card line co"><span class="lb" style="color:var(--orange)">TU CASA SÍ, LA INFRAESTRUCTURA PÚBLICA NO</span><p>Limpiar canaletas y desagües de tu propia vivienda ayuda. Las bocas de tormenta cerradas, las defensas de tierra y las bolsas de contención son trabajos municipales: <b>no los toques</b> (<a class="pgl" href="#defensas">página 7</a>). No subas a techos si no podés hacerlo con seguridad.</p></div>
+  <div class="box"><span class="lb">¿NECESITÁS BOLSAS DE ARENA?</span>
+    <div class="num" style="--cn:#fff;margin:0 0 8px"><i style="color:var(--orange)">1</i><div>Acercate a las oficinas de Intendencia y Secretaría de Gobierno.</div></div>
+    <div class="num" style="--cn:#fff;margin:0 0 8px"><i style="color:var(--orange)">2</i><div>Un equipo verifica la situación de tu casa.</div></div>
+    <div class="num" style="--cn:#fff;margin:0"><i style="color:var(--orange)">3</i><div>Después de la verificación, retirás las bolsas.</div></div></div>
+  <div class="endb">Bolsas de arena: Intendencia y Secretaría de Gobierno.</div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="pg" id="seguridad" hidden data-tone="durante" data-hdr="Durante · La seguridad va primero">
+  <span class="kick">DURANTE</span>
+  <h1 class="ti"><span class="l1">La seguridad</span><span class="l2">va primero</span></h1>
+  <p class="intro">Con agua en la calle, lo primero es cuidar a las personas. Las cosas se recuperan.</p>
+  <span class="im m" style="--ib:#f8f9fb"><img src="img-inund.jpg" alt="" loading="lazy"></span>
+  <div class="num"><i>1</i><div><b>Si indican evacuar, hacelo sin demora.</b> No esperes a que el agua entre a tu casa. Llevá lo esencial (<a class="pgl" href="#lo-esencial">página 4</a>) y seguí las indicaciones sobre por dónde salir y adónde ir.</div></div>
+  <div class="num"><i>2</i><div><b>No te expongas al agua.</b> No camines, nades ni manejes por calles anegadas: puede tener corriente, ocultar pozos, zanjas o cables, y estar contaminada. Mantené lejos a los chicos y a las mascotas.</div></div>
+  <div class="num"><i>3</i><div><b>Lejos de cables y equipos mojados.</b> No toques cables caídos, postes ni artefactos eléctricos mojados. Si dudás de la instalación de tu casa, pedí ayuda a personal capacitado.</div></div>
+  <div class="num"><i>4</i><div><b>Si todavía estás en tu casa,</b> quedarse es posible solo mientras no haya indicación de evacuar y la casa sea segura. Celular cargado y la salida lista.</div></div>
+  <div class="num"><i>5</i><div><b>Pedí ayuda para quien la necesita.</b> Si alguien no puede moverse solo, avisá con tiempo a la Municipalidad (<a class="pgl" href="#contactos">página 17</a>).</div></div>
+  <div class="dark"><span class="lb" style="color:var(--yellow)">SI TENÉS DUDAS</span>Acercate a la Municipalidad, siempre por calles habilitadas y sin atravesar agua.</div>
+  <span class="lb" style="color:var(--navy);margin-top:16px">ANTE UNA EMERGENCIA, LLAMÁ</span>
+  <div class="grid3">
+    <a class="card cr" href="tel:911" style="text-decoration:none"><small style="font-weight:700">Emergencias</small><b style="display:block;font-size:24px;color:var(--red)">911</b></a>
+    <a class="card co" href="tel:3794559801" style="text-decoration:none"><small style="font-weight:700">Bomberos</small><b style="display:block;font-size:20px;color:var(--orange)">3794-559801</b></a>
+    <a class="card cb" href="tel:3794494005" style="text-decoration:none"><small style="font-weight:700">Prefectura</small><b style="display:block;font-size:20px;color:var(--blue)">3794-494005</b></a>
+  </div>
+  <div class="endb">Si te indican evacuar, salí sin demora.</div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="pg" id="defensas" hidden data-tone="durante" data-hdr="Durante · Defensas y desagües">
+  <span class="kick">DURANTE</span>
+  <h1 class="ti"><span class="l1">Las defensas</span><span class="l2">se respetan</span></h1>
+  <p class="intro">Para frenar el agua, la Municipalidad levanta defensas, cierra desagües y corta calles. Son medidas distintas y cada una cumple una función.</p>
+  <div class="grid3">
+    <div class="card cb"><span class="im " style="--ib:#ffffff"><img src="img-def1.jpg" alt="" loading="lazy"></span><h3>Defensas de tierra</h3><p>Cordones y terraplenes en sectores bajos. <b>No retires tierra ni abras pasos</b>, aunque parezca que el agua no llega.</p></div>
+    <div class="card co"><span class="im " style="--ib:#ffffff"><img src="img-def2.jpg" alt="" loading="lazy"></span><h3>Cierres preventivos</h3><p>Bocas de tormenta cerradas a propósito para que no entre el río. <b>No retires bolsas, tapas ni cierres.</b></p></div>
+    <div class="card cg"><span class="im " style="--ib:#ffffff"><img src="img-def3.jpg" alt="" loading="lazy"></span><h3>Vallas y cintas</h3><p>Marcan calles cortadas. <b>No las muevas</b> y circulá solo por calles habilitadas.</p></div>
+  </div>
+  <div class="dark"><span class="lb">¿POR QUÉ NO PASAR CON EL AUTO?</span>Un auto que atraviesa una calle anegada genera oleaje: el agua empuja contra las casas cercanas y puede entrar donde antes no llegaba.</div>
+  <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:20px 0 6px">Un cierre no es basura</h2>
+  <p style="margin-bottom:12px">Una boca de tormenta tapada por residuos y una cerrada a propósito pueden parecerse. La diferencia importa: <b>la primera se avisa para que la limpien; la segunda se respeta.</b></p>
+  <div class="grid2">
+    <div class="card cb"><h3>Obstrucción por residuos</h3><p>Bolsas, ramas o barro que no dejan pasar el agua. <b>Avisá</b> con la dirección y, si podés, una foto tomada desde un lugar seguro.</p></div>
+    <div class="card co"><h3>Cierre preventivo</h3><p>Bolsas o sellos que puso la Municipalidad. <b>No lo toques:</b> limpiar alrededor no autoriza a desarmarlo.</p></div>
+  </div>
+  <p><b>Avisá sin acercarte al agua:</b> no metas las manos en bocas de tormenta, no abras tapas y no te metas en zanjas con agua, aunque parezcan poco profundas.</p>
+  <div class="endb">Defensa dañada o desagüe tapado: avisá a la Municipalidad.</div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section class="pg" id="mapa-del-dia" hidden data-tone="durante" data-hdr="Durante · Calles cortadas y mapa">
+<style>
+.lg{display:flex;gap:12px;align-items:center;margin-bottom:8px;font-weight:700;font-size:15px}
+.lg i{flex:none;display:block}
+.lg .l{width:34px;height:6px;border-radius:3px;background:#b5222f}
+.lg .d{width:18px;height:18px;border-radius:50%;margin:0 8px}
+.lg .r{width:34px;height:18px;border-radius:3px;background:#a9cfe6}
+.mapimg{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#dce0e3;-webkit-overflow-scrolling:touch}
+.mapimg img{display:block;width:900px;max-width:none;height:auto}
+</style>
+  <span class="kick">DURANTE</span>
+  <h1 class="ti"><span class="l1">Calles cortadas</span><span class="l2">y mapa del día</span></h1>
+  <p class="intro">Los cortes cambian según avanza el agua. La Municipalidad publica todos los días un mapa con las calles cortadas y las zonas bajas de Paso de la Patria.</p>
+  <div class="mapimg"><img id="mapaDia" src="img-mapa.jpg" alt="Mapa de calles cortadas y zonas bajas de Paso de la Patria"></div>
+  <p class="small" id="mapaEstado" style="margin:6px 0 4px;font-weight:700;color:var(--navy)">Mapa de ejemplo guardado en la app. Abrí el link oficial para ver el del día.</p>
+  <p class="small" style="margin:0 0 16px">Así se ve el mapa del día. Escaneá el QR para verlo completo y ampliarlo en el celular. (Deslizá la imagen para recorrerla.)</p>
+  <div class="card line cr" style="--cc:var(--red)">
+    <span class="lb" style="color:var(--orange)">ESCANEÁ ANTES DE SALIR</span>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <img src="img-qr.png" alt="Código QR del mapa del día y la guía completa" style="width:120px;height:120px;border-radius:10px">
+      <div style="flex:1;min-width:190px">
+        <h2 style="font-size:20px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:6px">Mapa del día y guía completa</h2>
+        <p style="font-size:14px;margin-bottom:10px">El QR abre la carpeta de la Municipalidad con los dos archivos, siempre actualizados.</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1WE60zHjfgHFK8dkROgP9ciCwWD-sLuF3" target="_blank" rel="noopener">Abrir carpeta oficial</a>
+        <a class="btn alt" style="margin-top:8px;font-size:14px" href="https://drive.google.com/file/d/1aYlQaP8NXR_bPbgHBmPeZqXrorwV8PRK/view?usp=drive_link" target="_blank" rel="noopener">Abrir solo el mapa (puede no ser el último)</a>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="lg"><i class="l"></i>Calle cortada: no circules</div>
+      <div class="lg"><i class="d" style="background:#e08a5c;box-shadow:0 0 0 3px #f6d2bf"></i>Punto bajo: por debajo de 6,50 m (cota de alerta)</div>
+      <div class="lg"><i class="d" style="background:#f2c14e;box-shadow:0 0 0 3px #fbe7b0"></i>Terreno entre 6,50 y 7,00 m (cota de evacuación)</div>
+      <div class="lg"><i class="r"></i>Río y arroyos</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card cb"><h3>Fijate la fecha</h3><p>El mapa que vale es el de hoy.</p></div>
+    <div class="card co"><h3>Zonas valladas</h3><p><b>No circules</b>, aunque parezca que se puede pasar.</p></div>
+    <div class="card cg"><h3>Corte nuevo</h3><p>Si ves una valla que no está en el mapa, <b>respetala igual</b>.</p></div>
+  </div>
+  <div class="endb">El mapa de calles cortadas se actualiza todos los días.</div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="pg" id="residuos-durante" hidden data-tone="durante" data-hdr="Durante · Residuos, ramas y poda">
+  <span class="kick">DURANTE</span>
+  <h1 class="ti"><span class="l1">La basura suelta</span><span class="l2">termina en la zanja</span></h1>
+  <span class="im m" style="--ib:#fbf2eb"><img src="img-zanja.jpg" alt="" loading="lazy"></span>
+  <p class="intro">Con lluvia intensa, una bolsa en la vereda puede romperse o ser arrastrada. Lo que se suelta tapa zanjas y alcantarillas: <b>el barrio se anega antes y el agua tarda más en bajar.</b></p>
+  <ul class="b" style="--cb:#c4622d;margin-bottom:14px">
+    <li><b>Bolsas cerradas</b> y protegidas de la lluvia y de los animales, dentro de tu terreno hasta que pase el camión.</li>
+    <li><b>Sacalas solo en el día y horario de tu zona.</b> Nunca en esquinas, zanjas, terrenos baldíos ni cerca del agua.</li>
+    <li>Si se suspende el servicio en tu zona, <b>guardalas cerradas</b> hasta que se retome.</li>
+    <li><b>No tires residuos</b> en desagües, canales, lagunas ni en la costa.</li>
+  </ul>
+  <div class="box"><span class="lb">AVISO TEMPORAL · RAMAS Y PODA</span>
+    <p style="margin-bottom:10px">Por los trabajos de prevención en la costa, la Municipalidad informó la <b>suspensión de la recolección de ramas</b> y la <b>prohibición de poda</b>. Es una medida temporal: consultá si sigue vigente.</p>
+    <ul class="b" style="--cb:#fff"><li>No podes mientras dure la prohibición.</li><li>Si ya tenés ramas cortadas, guardalas atadas en tu terreno, lejos de zanjas.</li></ul></div>
+  <div class="num" style="align-items:center"><span class="im s2" style="--ib:#fbf2eb"><img src="img-cesto.jpg" alt="" loading="lazy"></span><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">El cesto elevado sirve el día que pasa la recolección</h3><p style="font-size:15px">Mantiene la bolsa lejos del suelo y de los animales, pero <b>no reemplaza guardarla adentro</b> cuando el servicio no pasa.</p></div></div>
+  <hr class="sep" style="margin:6px 0 14px">
+  <div class="num" style="align-items:center"><span class="im s2" style="--ib:#fbf2eb"><img src="img-sofa.jpg" alt="" loading="lazy"></span><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Colchones, muebles y objetos grandes</h3><p style="font-size:15px">No van con la basura de todos los días. <b>Consultá a la Municipalidad cómo y cuándo se retiran</b> antes de sacarlos: si quedan días afuera, la lluvia los arruina y el agua los arrastra.</p></div></div>
+  <div class="endb">Sacá los residuos solo el día y en el horario de tu zona.</div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="pg" id="fauna" hidden data-tone="durante" data-hdr="Durante · Fauna y mascotas">
+  <span class="kick">DURANTE</span>
+  <h1 class="ti"><span class="l1">Si aparece un animal,</span><span class="l2">distancia</span></h1>
+  <p class="intro">Con la crecida cambia el ambiente y pueden aparecer cerca de las casas serpientes, arañas, sapos u otros animales silvestres. No todos son peligrosos, pero <b>ninguno se toca</b>.</p>
+  <div class="card plain"><span class="lb" style="color:var(--orange)">ANTE UN ANIMAL SILVESTRE</span>
+    <div class="num" style="--cn:#c4622d"><i>1</i><div>Mantené la calma y <b>alejate despacio</b>.</div></div>
+    <div class="num" style="--cn:#c4622d"><i>2</i><div>Mantené lejos a los chicos y a las mascotas.</div></div>
+    <div class="num" style="--cn:#c4622d"><i>3</i><div><b>No lo toques</b>, no intentes atraparlo ni matarlo.</div></div>
+    <div class="num" style="--cn:#c4622d;margin-bottom:0"><i>4</i><div><b>Avisá a la Municipalidad.</b></div></div></div>
+  <span class="im m" style="--ib:#fbf2eb"><img src="img-fauna1.jpg" alt="" loading="lazy"></span>
+  <div class="card line co"><span class="lb" style="color:var(--orange)">TUS MASCOTAS TAMBIÉN</span><p>Tenelas en un lugar seco y seguro, con agua limpia y su comida, lejos del agua de la calle. <b>Incluilas en tu plan</b> por si tenés que salir: correa o transportadora y su alimento.</p></div>
+  <span class="im m" style="--ib:#fbf2eb"><img src="img-fauna2.jpg" alt="" loading="lazy"></span>
+  <div class="dark"><span class="lb">MENOS REFUGIOS CERCA DE CASA</span>Mantené el patio limpio, sin escombros, pastizales ni residuos acumulados, y con baldes y recipientes dados vuelta (<a class="pgl" href="#casa-y-patio" style="color:#fff">página 5</a>). Cuidar el entorno también protege a la fauna.</div>
+  <div class="endb">Animal silvestre cerca de tu casa: avisá a la Municipalidad.</div>
+</section>
+
+<!-- ===== 11 y 12 ===== -->
+<section class="pg" id="familias" hidden data-tone="familias" data-hdr="Familias">
+<style>
+.fld{display:block;margin-bottom:10px}
+.fld span{display:block;font-weight:800;font-size:14px;color:var(--navy)}
+.fld input,.fld textarea{width:100%;font:inherit;font-weight:600;color:var(--navy);background:transparent;border:0;border-bottom:2px solid var(--navy);border-radius:0;padding:8px 2px;min-height:42px}
+.fld input:focus,.fld textarea:focus{outline:0;background:#fffbea}
+</style>
+  <span class="kick">FAMILIAS</span>
+  <h1 class="ti"><span class="l1">Chicos y chicas necesitan</span><span class="l2">especial cuidado</span></h1>
+  <p class="intro">Una emergencia puede cortar servicios, cambiar rutinas y obligar a dejar la casa. Para los chicos estos cambios son difíciles: <b>anticiparse ayuda a que nadie los enfrente solo.</b></p>
+  <div class="grid3">
+    <div class="card co"><h3>Salud</h3><p>El agua de inundación puede estar contaminada. <b>Que no tengan contacto con ella</b> y que tomen solo agua segura (<a class="pgl" href="#salud">página 15</a>).</p></div>
+    <div class="card cg"><h3>Escuela y rutinas</h3><p>Preguntá en la escuela cómo se van a comunicar. <b>Sostené horarios</b> para comer y dormir.</p></div>
+    <div class="card cb"><h3>Plan familiar</h3><p>Acordá una salida segura, un lugar de encuentro y <b>una persona a quien avisar</b> si se separan.</p></div>
+  </div>
+  <div class="card line cb" style="--cc:var(--navy)"><span class="lb" style="color:#d9a21b">FICHA PARA COMPLETAR EN FAMILIA</span>
+    <p class="small" style="margin:-2px 0 8px">Se guarda solo en este celular.</p>
+    <label class="fld" for="f-lugar"><span>Nuestro lugar de encuentro</span><input id="f-lugar" data-f="lugar" type="text" autocomplete="off"></label>
+    <label class="fld" for="f-persona"><span>Persona de confianza</span><input id="f-persona" data-f="persona" type="text" autocomplete="off"></label>
+    <label class="fld" for="f-tel"><span>Teléfono</span><input id="f-tel" data-f="tel" type="tel" autocomplete="off"></label>
+    <label class="fld" for="f-salida"><span>Salida segura acordada</span><input id="f-salida" data-f="salida" type="text" autocomplete="off"></label>
+    <label class="fld" for="f-cont"><span>Contactos de emergencia</span><textarea id="f-cont" data-f="cont" rows="2"></textarea></label></div>
+  <span class="im m" style="--ib:#fdf6e6"><img src="img-plan.jpg" alt="" loading="lazy"></span>
+  <div class="box"><span class="lb">SI HAY BEBÉS O CHICOS CHICOS</span>Sumá a lo esencial lo que usan todos los días: pañales, leche o alimento, mamadera limpia, una muda de ropa y su juguete o manta de siempre.</div>
+  <a class="endb" style="display:block;text-decoration:none" href="tel:3795035652">Desarrollo Humano: 3795-035652.</a>
+
+  <hr class="sep" style="margin:30px 0 22px">
+  <span class="kick">FAMILIAS</span>
+  <h1 class="ti"><span class="l1">¿Cómo acompañar</span><span class="l2">a los chicos?</span></h1>
+  <span class="im m" style="--ib:#fdf6e6"><img src="img-hablar.jpg" alt="" loading="lazy"></span>
+  <p class="intro">Es esperable sentir miedo, cansancio, enojo o incertidumbre. <b>No hace falta tener todas las respuestas para acompañar.</b></p>
+  <div class="es" style="--cc:#c4622d;cursor:default"><i class="nn" style="--cc:#c4622d">1</i><div><b>Escuchá.</b><p>Buscá un momento tranquilo para preguntar cómo se sienten, sin apurar: "¿Qué te preocupa?", "¿Qué necesitás ahora?".</p></div></div>
+  <div class="es" style="--cc:#2b5a8e"><i class="nn" style="--cc:#2b5a8e">2</i><div><b>Explicá con claridad.</b><p>Contá qué pasa y qué van a hacer, con palabras para su edad. No prometas lo que no sabés y recordales que no tienen la culpa.</p></div></div>
+  <div class="es" style="--cc:#4a6b66"><i class="nn" style="--cc:#4a6b66">3</i><div><b>Menos ruido.</b><p>Informate por canales oficiales y evitá que imágenes y noticias angustiantes se repitan todo el tiempo frente a ellos.</p></div></div>
+  <div class="es" style="--cc:#d9a21b"><i class="nn" style="--cc:#d9a21b">4</i><div><b>Pequeños momentos.</b><p>Respirar despacio, como si la panza se inflara como un globo. Un dibujo, un cuento, una canción o un juguete conocido.</p></div></div>
+  <div class="es" style="--cc:#b5222f"><i class="nn" style="--cc:#b5222f">5</i><div><b>Cuidarte ayuda a cuidar.</b><p>Compartí las tareas, pedí apoyo a personas de confianza y date momentos para descansar.</p></div></div>
+  <div class="card line co"><p>Si el miedo, la tristeza o los cambios en el sueño y el ánimo son intensos, duran varias semanas o complican la vida diaria, <b>consultá en un servicio de salud</b>. No hace falta esperar si algo te preocupa.</p></div>
+  <div class="endb">Si algo te preocupa, consultá en un servicio de salud.</div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="pg" id="volver-seguro" hidden data-tone="despues" data-hdr="Después · Volver seguro">
+  <span class="kick">DESPUÉS</span>
+  <h1 class="ti"><span class="l1">Volvé seguro,</span><span class="l2">en este orden</span></h1>
+  <div class="num" style="align-items:center"><div style="flex:none;width:34%;max-width:150px"><span class="im " style="--ib:#f8f9fb"><img src="img-v1.jpg" alt="" loading="lazy"></span></div><div style="display:flex;gap:10px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center">1</i><div><h3 style="font-size:18px;font-weight:800;color:var(--navy)">Esperá el aviso.</h3><p style="font-size:15px">Que el agua baje no alcanza. El regreso depende de las indicaciones oficiales.</p></div></div></div>
+  <div class="num" style="align-items:center"><div style="flex:none;width:34%;max-width:150px"><span class="im " style="--ib:#f8f9fb"><img src="img-v2.jpg" alt="" loading="lazy"></span></div><div style="display:flex;gap:10px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center">2</i><div><h3 style="font-size:18px;font-weight:800;color:var(--navy)">Mirá primero desde afuera.</h3><p style="font-size:15px">Si ves grietas, paredes o techos dañados, cables caídos, olor a gas o agua adentro, no entres y avisá.</p></div></div></div>
+  <div class="num" style="align-items:center"><div style="flex:none;width:34%;max-width:150px"><span class="im " style="--ib:#f8f9fb"><img src="img-v3.jpg" alt="" loading="lazy"></span></div><div style="display:flex;gap:10px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center">3</i><div><h3 style="font-size:18px;font-weight:800;color:var(--navy)">Luz y gas, después.</h3><p style="font-size:15px">No los conectes hasta que personal capacitado revise la instalación.</p></div></div></div>
+  <div class="num" style="align-items:center"><div style="flex:none;width:34%;max-width:150px"><span class="im " style="--ib:#eef2f3"><img src="img-v4.jpg" alt="" loading="lazy"></span></div><div style="display:flex;gap:10px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center">4</i><div><h3 style="font-size:18px;font-weight:800;color:var(--navy)">Limpiá protegido.</h3><p style="font-size:15px">Guantes, calzado cerrado, ventilación. No toques sustancias desconocidas.</p></div></div></div>
+  <div class="num" style="align-items:center"><div style="flex:none;width:34%;max-width:150px"><span class="im " style="--ib:#f8f9fb"><img src="img-v5.jpg" alt="" loading="lazy"></span></div><div style="display:flex;gap:10px"><i style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center">5</i><div><h3 style="font-size:18px;font-weight:800;color:var(--navy)">Cada residuo en su lugar.</h3><p style="font-size:15px">No todo va en la misma bolsa (<a class="pgl" href="#residuos-despues">página 14</a>).</p></div></div></div>
+  <div class="box" style="--cb:#4a6b66"><span class="lb">PARA RETIRAR PERTENENCIAS</span>Policía y Prefectura piden <b>DNI</b>; <b>escritura, boleto de compraventa o boleta de servicios</b>; y, si no sos el titular, <b>su autorización</b>. Es un control para evitar robos y no habilita a entrar a una zona insegura.</div>
+  <div class="endb">Volvé cuando la Municipalidad lo indique.</div>
+</section>
+
+<!-- ===== 14 ===== -->
+<section class="pg" id="residuos-despues" hidden data-tone="despues" data-hdr="Después · Residuos después del agua">
+  <span class="kick">DESPUÉS</span>
+  <h1 class="ti"><span class="l1">No todo va en</span><span class="l2">la misma bolsa</span></h1>
+  <span class="im m" style="--ib:#f8f9fb"><img src="img-bolsa.jpg" alt="" loading="lazy"></span>
+  <p class="intro" style="font-weight:500;color:var(--ink)">Después de una crecida aparecen muchos residuos al mismo tiempo. Separarlos ayuda a que cada uno vaya al circuito correcto y no vuelva a tapar los desagües.</p>
+  <div class="num" style="align-items:center"><div style="flex:none;width:28%;max-width:110px"><span class="im " style="--ib:#eef4f2"><img src="img-cesto2.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Residuos de todos los días</h3><p style="font-size:15px">En bolsa cerrada, el día y en el horario de recolección de tu zona.</p></div></div>
+  <hr class="sep" style="margin:0 0 14px">
+  <div class="num" style="align-items:center"><div style="flex:none;width:28%;max-width:110px"><span class="im " style="--ib:#eef4f2"><img src="img-ramas.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Ramas y restos de poda</h3><p style="font-size:15px">Guardalas en tu terreno hasta que se retome su recolección.</p></div></div>
+  <hr class="sep" style="margin:0 0 14px">
+  <div class="num" style="align-items:center"><div style="flex:none;width:28%;max-width:110px"><span class="im " style="--ib:#eef4f2"><img src="img-sofa2.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Muebles, colchones y electrodomésticos dañados</h3><p style="font-size:15px">Consultá a la Municipalidad cómo y cuándo se retiran antes de sacarlos. Nunca en esquinas, zanjas ni en la costa.</p></div></div>
+  <hr class="sep" style="margin:0 0 14px">
+  <div class="num" style="align-items:center"><div style="flex:none;width:28%;max-width:110px"><span class="im " style="--ib:#eef4f2"><img src="img-recic.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Reciclables limpios y secos</h3><p style="font-size:15px">Separalos como siempre. Lo que tocó agua de inundación no se mezcla con ellos.</p></div></div>
+  <hr class="sep" style="margin:0 0 14px">
+  <div class="num" style="align-items:center"><div style="flex:none;width:28%;max-width:110px"><span class="im " style="--ib:#eef4f2"><img src="img-bidon.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:17px;font-weight:800;color:var(--navy)">Combustibles, químicos o desconocidos</h3><p style="font-size:15px">No los toques ni los abras. Avisá a la Municipalidad.</p></div></div>
+  <div class="box" style="--cb:#2b5a8e"><b>Animales muertos:</b> no los manipules. Avisá a la Municipalidad para que intervenga el área que corresponde.</div>
+  <div class="endb">Residuos peligrosos o animales muertos: no los toques, avisá.</div>
+</section>
+
+<!-- ===== 15 y 16 ===== -->
+<section class="pg" id="salud" hidden data-tone="despues" data-hdr="Salud">
+  <span class="kick">SALUD</span>
+  <h1 class="ti"><span class="l1">Agua segura</span><span class="l2">y alimentos</span></h1>
+  <p class="intro">El agua de inundación puede contaminar pozos, tanques y recipientes, y los cortes de luz echan a perder alimentos aunque se vean bien.</p>
+  <div class="card cg"><h3 style="color:var(--navy)">Agua para tomar y cocinar</h3><span class="im s2" style="--ib:#eef4f2"><img src="img-agua.jpg" alt="" loading="lazy"></span>
+    <ul class="b" style="--cb:#4a6b66"><li>Usá <b>agua envasada o de origen seguro</b> para tomar, cocinar, lavar alimentos, cepillarte los dientes y preparar mamaderas.</li><li>Guardala en <b>recipientes limpios y tapados</b>.</li><li><b>No uses agua de inundación para nada</b>, ni siquiera para lavar.</li></ul></div>
+  <div class="card cg"><h3 style="color:var(--navy)">Alimentos</h3><span class="im s2" style="--ib:#eef4f2"><img src="img-alim.jpg" alt="" loading="lazy"></span>
+    <ul class="b" style="--cb:#4a6b66"><li><b>Lo que tocó el agua, se descarta:</b> frescos, envases que no cierran bien, latas dañadas o hinchadas.</li><li>Con corte de luz, <b>heladera y freezer cerrados</b>: conservan el frío más tiempo.</li><li>El olor o el aspecto no garantizan nada. <b>Ante la duda, no lo comas.</b></li></ul></div>
+  <div class="dark"><span class="lb">OJO</span>Hervir o desinfectar el agua actúa sobre microbios, pero <b>no quita combustibles ni agroquímicos</b>. Si sospechás ese tipo de contaminación, no la uses y consultá a las autoridades sanitarias.</div>
+  <a class="endb" style="display:block;text-decoration:none" href="tel:3794494385">Hospital Cicconetti: 3794-494385.</a>
+
+  <hr class="sep" style="margin:30px 0 22px">
+  <span class="kick">SALUD</span>
+  <h1 class="ti"><span class="l1">Leptospirosis</span><span class="l2">y limpieza</span></h1>
+  <p class="intro" style="font-weight:500;color:var(--ink)">Es una enfermedad que puede transmitirse por contacto con agua, barro o ambientes con orina de animales infectados. Las inundaciones aumentan la exposición.</p>
+  <span class="im m" style="--ib:#eef4f2"><img src="img-lepto1.jpg" alt="" loading="lazy"></span>
+  <ul class="b" style="--cb:#4a6b66;margin-bottom:14px">
+    <li><b>Evitá el contacto</b> con agua de inundación y barro. Que los chicos no jueguen en charcos.</li>
+    <li><b>Cubrí heridas</b> y lavate bien las manos con agua segura y jabón.</li>
+    <li>No todos los animales están infectados: la idea es <b>evitar el contacto y consultar a tiempo</b>.</li></ul>
+  <div class="box" style="--cb:#b5222f"><span class="lb">CONSULTÁ DE INMEDIATO</span>Si después de estar en contacto con agua o barro de inundación aparecen <b>fiebre, dolor de cabeza, dolores musculares o malestar</b>, andá a un servicio de salud y contá que estuviste expuesto. No te automediques.</div>
+  <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:20px 0 10px">Limpiar sin sumar riesgos</h2>
+  <span class="im s" style="--ib:#eef4f2"><img src="img-lepto2.jpg" alt="" loading="lazy"></span>
+  <ul class="b" style="--cb:#4a6b66;margin-bottom:10px">
+    <li>Solo cuando puedas volver y la <b>luz esté revisada</b>.</li>
+    <li>Mantené lejos a chicos y mascotas.</li>
+    <li><b>Guantes, calzado cerrado</b> y ropa que cubra.</li>
+    <li>Seguí el rótulo y <b>no mezcles productos</b>: algunos generan gases tóxicos.</li>
+    <li>Ventilá y lavate las manos al terminar.</li></ul>
+  <p class="small">Guantes y botas protegen del barro, pero <b>no de la electricidad ni de la corriente del agua</b>.</p>
+  <div class="endb">Fiebre después de estar en el agua: consultá de inmediato.</div>
+</section>
+
+<!-- ===== 17 ===== -->
+<section class="pg" id="contactos" hidden data-tone="info" data-hdr="Información local · Avisos y contactos">
+  <span class="kick">INFORMACIÓN LOCAL</span>
+  <h1 class="ti"><span class="l1">Avisos y</span><span class="l2">contactos</span></h1>
+  <div class="phones">
+    <span class="lb" style="color:var(--red)">TELÉFONOS ÚTILES</span>
+    <a class="trow em" href="tel:911"><span>Emergencias</span><span class="n">911</span></a>
+    <a class="trow" href="tel:3794559801"><span>Bomberos</span><span class="n">3794-559801</span></a>
+    <a class="trow" href="tel:3794494005"><span>Prefectura</span><span class="n">3794-494005</span></a>
+    <a class="trow" href="tel:107"><span>Emergencias médicas</span><span class="n">107</span></a>
+    <a class="trow" href="tel:3794494385"><span>Hospital Cicconetti</span><span class="n">3794-494385</span></a>
+    <a class="trow" href="tel:3794562547"><span>Atención al Vecino</span><span class="n">3794-562547</span></a>
+    <a class="trow" href="tel:3795035652"><span>Desarrollo Humano</span><span class="n">3795-035652</span></a>
+    <a class="trow" href="tel:3794494300"><span>Municipalidad</span><span class="n">379 449-4300</span></a>
+    <p class="small">Atención al Vecino: lunes a sábados, de 8 a 13, en 25 de Mayo 436 (La Carlita).</p>
+  </div>
+  <div class="qrc">
+    <img src="img-qr.png" alt="Código QR del mapa del día y la guía completa">
+    <div class="tx"><span class="lb">ESCANEÁ</span><b>Mapa del día y guía completa</b>
+      <a class="btn" href="https://drive.google.com/drive/folders/1WE60zHjfgHFK8dkROgP9ciCwWD-sLuF3" target="_blank" rel="noopener">Abrir carpeta</a></div>
+  </div>
+  <div class="card cb"><h3 style="color:var(--navy)">Avisos oficiales</h3><p><b>@municipalidadpasodelapatria</b> en Instagram: medidas vigentes, servicios e indicaciones para tu zona.</p>
+    <a class="btn nv" style="margin-top:10px" href="https://www.instagram.com/municipalidadpasodelapatria/" target="_blank" rel="noopener">Abrir Instagram</a></div>
+  <div class="card cb"><h3 style="color:var(--navy)">Pronósticos y alertas</h3><p>Servicio Meteorológico Nacional · smn.gob.ar</p>
+    <a class="btn nv" style="margin-top:10px" href="https://www.smn.gob.ar" target="_blank" rel="noopener">Abrir smn.gob.ar</a></div>
+  <div class="card line co"><p><b>Ante una emergencia, llamá.</b> Instagram es un canal de información, no de atención de emergencias. Lugares de evacuación y recorridos: seguí los que informen las autoridades en cada situación.</p></div>
+  <div class="card plain" style="display:flex;gap:14px;align-items:center"><div style="flex:none;width:80px"><span class="im " style="--ib:#ffffff"><img src="img-tel.jpg" alt="" loading="lazy"></span></div><div><h3 style="font-size:19px;font-weight:800;color:var(--navy)">Agendalos hoy</h3><p style="font-size:15px">Guardá estos números en tu celular y sumá los de un familiar y un vecino de confianza. En una emergencia no hay tiempo para buscarlos.</p></div></div>
+  <div class="endb">Ante una emergencia, llamá al 911.</div>
+</section>
+
+<!-- ===== 18 ===== -->
+<section class="pg" id="visitantes" hidden data-tone="visit" data-hdr="Visitantes · Si venís al Paso">
+<style>
+.vi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:14px}
+.vi .card{margin:0;padding:12px}
+.vi .card h3{font-size:15px}
+.vi .card p{font-size:13.5px;line-height:1.35}
+.src2{columns:1;font-size:13.5px}
+@media (min-width:600px){.src2{columns:2;column-gap:20px}}
+.src2 li{break-inside:avoid}
+</style>
+  <span class="kick">VISITANTES</span>
+  <h1 class="ti"><span class="l1">Si venís al Paso,</span><span class="l2">cuidate así</span></h1>
+  <h2 style="font-size:24px;font-weight:800;color:var(--orange);line-height:1.15;margin-bottom:6px">¡Bienvenidos a<br>Paso de la Patria!</h2>
+  <p class="intro">El río está crecido. Disfrutá tu visita teniendo en cuenta esto:</p>
+  <div class="vi">
+    <a class="card cr" href="#mapa-del-dia" style="text-decoration:none"><h3>Mirá el mapa del día</h3><p>Escaneá el QR antes de salir.</p></a>
+    <div class="card co"><h3>Respetá las vallas</h3><p>Y no cruces calles con agua.</p></div>
+    <div class="card cb"><h3>No te bañes en el río</h3><p>Ni en zonas anegadas.</p></div>
+    <div class="card cb"><h3>Si navegás</h3><p>Seguí lo que indique Prefectura.</p></div>
+    <div class="card cg"><h3>Casa de fin de semana</h3><p>Si el agua llegó, mirala desde afuera antes de entrar.</p></div>
+    <div class="card cy"><h3>Informate bien</h3><p>Por los canales oficiales: Municipalidad y Prefectura.</p></div>
+  </div>
+  <span class="lb" style="color:var(--navy);margin-top:18px">FUENTES</span>
+  <ul class="b src2" style="--cb:#8aa0b2;margin-bottom:10px">
+    <li>Municipalidad de Paso de la Patria: avisos y videos de recomendaciones, Zoonosis.</li>
+    <li>Unidad GIRSU provincial: recomendaciones ante inundaciones y clasificación de residuos.</li>
+    <li>SINAGIR: Inundación, qué hacer.</li>
+    <li>UNICEF Argentina: "Prepararse también es proteger".</li>
+    <li>Ministerio de Salud de la Nación: leptospirosis; DINESA, recomendaciones ante vientos y lluvias.</li>
+    <li>Ministerio de Salud Pública de Corrientes: manipulación segura de alimentos.</li>
+    <li>ANMAT: seguridad de los alimentos y del agua.</li>
+    <li>Servicio Meteorológico Nacional.</li></ul>
+  <p class="small">Las medidas municipales son temporales: verificá su vigencia en los canales oficiales.</p>
+  <div class="endb">Medidas vigentes en @municipalidadpasodelapatria.</div>
+</section>
+
+<!-- ===== Acerca ===== -->
+<section class="pg" id="acerca" hidden data-tone="info" data-hdr="Acerca de esta app">
+  <span class="kick">ACERCA</span>
+  <h1 class="ti"><span class="l1">Acerca de</span><span class="l2">esta app</span></h1>
+  <div class="card cb"><p>Esta app reproduce la <b>Guía ante emergencias hídricas de Paso de la Patria</b>, actualizada el 15 de diciembre de 2026, con una pantalla por cada página.</p></div>
+  <div class="card cg"><h3 style="color:var(--navy)">Cómo guardarla en el celular</h3>
+    <p style="margin-bottom:8px"><b>Android (Chrome):</b> menú ⋮ → "Agregar a la pantalla principal" o "Instalar app".</p>
+    <p><b>iPhone (Safari):</b> botón Compartir → "Agregar a inicio".</p></div>
+  <div class="card plain"><p id="offlineStatus" style="font-weight:700;color:var(--navy)">Para usarla sin internet, abrila una vez con conexión.</p></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var secs=Array.prototype.slice.call(document.querySelectorAll('section.pg'));
+  var back=document.getElementById('back'),hdr=document.getElementById('hdr');
+  function show(){
+    var id=(location.hash||'').replace('#','')||'inicio',cur=null;
+    secs.forEach(function(s){var on=s.id===id;s.hidden=!on;if(on)cur=s});
+    if(!cur){cur=document.getElementById('inicio');cur.hidden=false;id='inicio'}
+    document.body.setAttribute('data-tone',cur.getAttribute('data-tone')||'inicio');
+    hdr.textContent=cur.getAttribute('data-hdr')||'';
+    back.hidden=(id==='inicio');
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  back.addEventListener('click',function(){location.hash='inicio'});
+  show();
+
+  var btns=Array.prototype.slice.call(document.querySelectorAll('button[data-k]'));
+  var saved={};try{saved=JSON.parse(localStorage.getItem('gh-chk')||'{}')}catch(e){}
+  btns.forEach(function(b){
+    var k=b.getAttribute('data-k');
+    function paint(){var on=!!saved[k];b.setAttribute('aria-pressed',on);b.textContent=on?'✓':'';b.parentNode.classList.toggle('done',on)}
+    paint();
+    b.addEventListener('click',function(){saved[k]=!saved[k];try{localStorage.setItem('gh-chk',JSON.stringify(saved))}catch(e){}paint()});
+  });
+
+  /* Mapa del día: se intenta cargar el archivo oficial de Drive; si no se puede, queda el mapa de ejemplo */
+  var DRIVE_ID='1aYlQaP8NXR_bPbgHBmPeZqXrorwV8PRK';
+  var mimg=document.getElementById('mapaDia'),mest=document.getElementById('mapaEstado');
+  function mapaFallback(){
+    mest.textContent=(navigator.onLine===false)?'Sin conexión: se muestra el mapa de ejemplo guardado. Con internet, abrí el link oficial para ver el del día.':'Mapa de ejemplo guardado en la app. Abrí el link oficial para ver el del día.';
+  }
+  function cargarMapa(){
+    if(location.protocol!=='https:'&&location.hostname!=='localhost'){mapaFallback();return}
+    if(navigator.onLine===false){mapaFallback();return}
+    var t=new Image();
+    t.onload=function(){
+      if(t.naturalWidth>=900){mimg.src=t.src;mest.textContent='Mapa publicado por la Municipalidad en su carpeta oficial. Fijate la fecha que trae: el que vale es el de hoy.'}
+      else mapaFallback();
+    };
+    t.onerror=mapaFallback;
+    t.src='https://drive.google.com/thumbnail?id='+DRIVE_ID+'&sz=w2400&_='+Math.floor(Date.now()/600000);
+  }
+  cargarMapa();
+  window.addEventListener('online',cargarMapa);
+  window.addEventListener('offline',mapaFallback);
+
+  /* Uso sin internet */
+  var os=document.getElementById('offlineStatus');
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){
+      os.textContent='Guardada en este celular: la guía funciona sin internet.';
+    }).catch(function(){os.textContent='Este navegador no permitió guardarla. Abrila en Chrome (Android) o Safari (iPhone).'});
+  }else{os.textContent='Este navegador no permite guardarla. Abrila en Chrome (Android) o Safari (iPhone).'}
+
+  var fs={};try{fs=JSON.parse(localStorage.getItem('gh-fam')||'{}')}catch(e){}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(f){
+    var k=f.getAttribute('data-f');if(fs[k])f.value=fs[k];
+    f.addEventListener('input',function(){fs[k]=f.value;try{localStorage.setItem('gh-fam',JSON.stringify(fs))}catch(e){}});
+  });
+})();
+</script>
+<style>
+.nn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cc);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:20px}
+.num .im.s2,.im.s2{max-width:110px;margin:0;flex:none}
+</style>
+</body>
+</html>
