@@ -1,4 +1,4 @@
-const V='gh-v1';
+const V='gh-v2';
 const FILES=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "img-agua.jpg", "img-alim.jpg", "img-bidon.jpg", "img-bolsa.jpg", "img-casa.jpg", "img-cesto.jpg", "img-cesto2.jpg", "img-cover.jpg", "img-def1.jpg", "img-def2.jpg", "img-def3.jpg", "img-fauna1.jpg", "img-fauna2.jpg", "img-hablar.jpg", "img-inund.jpg", "img-lepto1.jpg", "img-lepto2.jpg", "img-mapa.jpg", "img-notif.jpg", "img-plan.jpg", "img-qr.png", "img-ramas.jpg", "img-recic.jpg", "img-sofa.jpg", "img-sofa2.jpg", "img-tel.jpg", "img-v1.jpg", "img-v2.jpg", "img-v3.jpg", "img-v4.jpg", "img-v5.jpg", "img-visit.jpg", "img-zanja.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

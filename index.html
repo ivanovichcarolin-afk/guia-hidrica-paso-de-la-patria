@@ -121,6 +121,7 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
 .phones{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;min-height:48px}
 .trow:last-of-type{border-bottom:0}
+.trow small{display:block;font-weight:500;font-size:12.5px;color:var(--mut,#5b6b7b);margin-top:2px;line-height:1.3}
 .trow .n{font-weight:800;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
 .trow.em{background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;border-bottom:0;margin-bottom:4px;font-size:17px}
 .trow.em .n{font-size:26px}
@@ -147,7 +148,7 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
     <div class="pp">PASO DE LA PATRIA</div>
     <h1>Guía ante <em>emergencias</em> hídricas</h1>
     <p>Qué hacer antes, durante y después de lluvias intensas y crecidas del río Paraná.</p>
-    <div class="pills"><span style="background:#2b5a8e">ANTES</span><span style="background:#c4622d">DURANTE</span><span style="background:#4a6b66">DESPUÉS</span><time>Actualizada el 15 de diciembre de 2026</time></div>
+    <div class="pills"><span style="background:#2b5a8e">ANTES</span><span style="background:#c4622d">DURANTE</span><span style="background:#4a6b66">DESPUÉS</span><time>Actualizada el 21 de diciembre de 2026</time></div>
     <div class="who">Para vecinos, familias y quienes visitan el Paso.</div>
   </div>
 
@@ -168,7 +169,6 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
     <a class="trow" href="tel:3794494005"><span>Prefectura</span><span class="n">3794-494005</span></a>
     <a class="trow" href="tel:107"><span>Emergencias médicas</span><span class="n">107</span></a>
     <a class="trow" href="tel:3794494385"><span>Hospital Cicconetti</span><span class="n">3794-494385</span></a>
-    <a class="trow" href="tel:3794562547"><span>Atención al Vecino</span><span class="n">3794-562547</span></a>
     <a class="trow" href="tel:3795035652"><span>Desarrollo Humano</span><span class="n">3795-035652</span></a>
     <a class="trow" href="tel:3794494300"><span>Municipalidad</span><span class="n">379 449-4300</span></a>
   </div>
@@ -197,7 +197,8 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
       <a href="#residuos-despues">Residuos después del agua <span>14</span></a>
       <a href="#salud">Salud <span>15</span></a>
       <a href="#contactos">Contactos <span>17</span></a>
-      <a href="#visitantes">Visitantes <span>18</span></a></div>
+      <a href="#red-comunitaria">Red comunitaria <span>18</span></a>
+      <a href="#visitantes">Visitantes <span>19</span></a></div>
   </div>
   <div class="endb">Ante una emergencia, llamá al 911.</div>
   <p class="acerca"><a href="#acerca">Acerca de esta app</a></p>
@@ -257,10 +258,11 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
   <div class="num"><i>4</i><div><b>Ordená el patio.</b> Retirá escombros, pastizales y residuos acumulados, y da vuelta tachos, baldes y recipientes: juntan agua y sirven de refugio a animales. Ordenar no significa podar (<a class="pgl" href="#residuos-durante">página 9</a>).</div></div>
   <div class="card line co"><span class="lb" style="color:var(--orange)">TU CASA SÍ, LA INFRAESTRUCTURA PÚBLICA NO</span><p>Limpiar canaletas y desagües de tu propia vivienda ayuda. Las bocas de tormenta cerradas, las defensas de tierra y las bolsas de contención son trabajos municipales: <b>no los toques</b> (<a class="pgl" href="#defensas">página 7</a>). No subas a techos si no podés hacerlo con seguridad.</p></div>
   <div class="box"><span class="lb">¿NECESITÁS BOLSAS DE ARENA?</span>
-    <div class="num" style="--cn:#fff;margin:0 0 8px"><i style="color:var(--orange)">1</i><div>Acercate a las oficinas de Intendencia y Secretaría de Gobierno.</div></div>
-    <div class="num" style="--cn:#fff;margin:0 0 8px"><i style="color:var(--orange)">2</i><div>Un equipo verifica la situación de tu casa.</div></div>
-    <div class="num" style="--cn:#fff;margin:0"><i style="color:var(--orange)">3</i><div>Después de la verificación, retirás las bolsas.</div></div></div>
-  <div class="endb">Bolsas de arena: Intendencia y Secretaría de Gobierno.</div>
+    <div class="grid2" style="grid-template-columns:1fr 1fr!important;gap:14px">
+      <div class="num" style="--cn:#fff;margin:0;flex-direction:column;gap:6px"><i style="color:var(--orange)">1</i><div>Pedilas en la Dirección de Desarrollo Humano: <b><a href="tel:3795035652" style="color:#fff;white-space:nowrap">3795-035652</a></b>.</div></div>
+      <div class="num" style="--cn:#fff;margin:0;flex-direction:column;gap:6px"><i style="color:var(--orange)">2</i><div>También podés pedirlas en la Municipalidad.</div></div>
+    </div></div>
+  <div class="endb">Bolsas de arena: Desarrollo Humano y Municipalidad.</div>
 </section>
 
 <!-- ===== 6 ===== -->
@@ -504,10 +506,8 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
     <a class="trow" href="tel:3794494005"><span>Prefectura</span><span class="n">3794-494005</span></a>
     <a class="trow" href="tel:107"><span>Emergencias médicas</span><span class="n">107</span></a>
     <a class="trow" href="tel:3794494385"><span>Hospital Cicconetti</span><span class="n">3794-494385</span></a>
-    <a class="trow" href="tel:3794562547"><span>Atención al Vecino</span><span class="n">3794-562547</span></a>
     <a class="trow" href="tel:3795035652"><span>Desarrollo Humano</span><span class="n">3795-035652</span></a>
     <a class="trow" href="tel:3794494300"><span>Municipalidad</span><span class="n">379 449-4300</span></a>
-    <p class="small">Atención al Vecino: lunes a sábados, de 8 a 13, en 25 de Mayo 436 (La Carlita).</p>
   </div>
   <div class="qrc">
     <img src="img-qr.png" alt="Código QR del mapa del día y la guía completa">
@@ -523,7 +523,50 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
   <div class="endb">Ante una emergencia, llamá al 911.</div>
 </section>
 
-<!-- ===== 18 ===== -->
+<!-- ===== 18 · Red comunitaria ===== -->
+<section class="pg" id="red-comunitaria" hidden data-tone="info" data-hdr="Información local · Red comunitaria">
+  <span class="kick">INFORMACIÓN LOCAL</span>
+  <h1 class="ti"><span class="l1">Red</span><span class="l2">comunitaria</span></h1>
+  <p class="intro">Vecinos que ofrecen ayuda durante la crecida: traslados, agua, baños y lugares para dejar donaciones.</p>
+  <div class="phones" style="border-top:5px solid #2b5a8e">
+    <span class="lb" style="color:#2b5a8e">PUNTO DE ASISTENCIA 24 H</span>
+    <a class="trow" href="tel:3794800184"><span>Parada Obligatoria<small>Rioja y Belgrano. Carga de celulares, agua potable y caliente, wifi, descanso y recepción de donaciones.</small></span><span class="n">3794-800184</span></a>
+  </div>
+  <div class="phones" style="border-top:5px solid #c4622d">
+    <span class="lb" style="color:#c4622d">TRASLADOS SOLIDARIOS</span>
+    <a class="trow" href="tel:3794293130"><span>Lancha y camioneta<small>Cosas, personas o animales</small></span><span class="n">3794-293130</span></a>
+    <a class="trow" href="tel:3794819117"><span>Fansfishing</span><span class="n">3794-819117</span></a>
+    <a class="trow" href="tel:3794600152"><span>Traslado</span><span class="n">3794-600152</span></a>
+    <a class="trow" href="tel:3794656715"><span>Camión disponible</span><span class="n">3794-656715</span></a>
+  </div>
+  <div class="phones" style="border-top:5px solid #b8860b">
+    <span class="lb" style="color:#b8860b">VEHÍCULOS Y ANIMALES</span>
+    <a class="trow" href="tel:3794998300"><span>Lugar para guardar vehículos</span><span class="n">3794-998300</span></a>
+    <a class="trow" href="tel:3794317413"><span>Rescate de animales</span><span class="n">3794-317413</span></a>
+    <a class="trow" href="tel:2664740444"><span>Rescate de animales</span><span class="n">2664-740444</span></a>
+  </div>
+  <div class="phones" style="border-top:5px solid #4a6b66">
+    <span class="lb" style="color:#4a6b66">AGUA</span>
+    <a class="trow" href="tel:3794766487"><span>Agua El Paso<small>Recarga gratis de bidones</small></span><span class="n">3794-766487</span></a>
+  </div>
+  <div class="phones" style="border-top:5px solid #2b5a8e">
+    <span class="lb" style="color:#2b5a8e">BAÑOS Y DUCHAS</span>
+    <div class="trow"><span>Casa con baños<small>Belgrano y Jujuy</small></span></div>
+    <a class="trow" href="tel:3794288570"><span>Hospedaje El Ángel<small>Jujuy, cerca de Prefectura</small></span><span class="n">3794-288570</span></a>
+    <a class="trow" href="tel:3794580278"><span>Hospedaje El Ángel<small>Otro contacto</small></span><span class="n">3794-580278</span></a>
+    <a class="trow" href="tel:3794556324"><span>Lugar para bañarse</span><span class="n">3794-556324</span></a>
+    <a class="trow" href="tel:3794544745"><span>Bañarse y cocinar<small>Rioja y Belgrano</small></span><span class="n">3794-544745</span></a>
+  </div>
+  <div class="phones" style="border-top:5px solid #c4622d">
+    <span class="lb" style="color:#c4622d">PUNTOS DE DONACIÓN</span>
+    <div class="trow"><span>Hospital, Complejo y Escuela Secundaria</span></div>
+    <a class="trow" href="tel:3794800184"><span>Parada Obligatoria<small>Rioja y Belgrano, las 24 h</small></span><span class="n">3794-800184</span></a>
+  </div>
+  <div class="card line co"><p>Son contactos que vecinos ofrecen de forma solidaria. <b>Consultá la disponibilidad directamente con cada uno.</b> La ayuda es gratuita: <b>no hagas pagos ni transferencias.</b> Actualizado al 21 de diciembre.</p></div>
+  <div class="endb">Ante una emergencia, llamá al 911.</div>
+</section>
+
+<!-- ===== 19 ===== -->
 <section class="pg" id="visitantes" hidden data-tone="visit" data-hdr="Visitantes · Si venís al Paso">
 <style>
 .vi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:14px}
@@ -564,7 +607,7 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
 <section class="pg" id="acerca" hidden data-tone="info" data-hdr="Acerca de esta app">
   <span class="kick">ACERCA</span>
   <h1 class="ti"><span class="l1">Acerca de</span><span class="l2">esta app</span></h1>
-  <div class="card cb"><p>Esta app reproduce la <b>Guía ante emergencias hídricas de Paso de la Patria</b>, actualizada el 15 de diciembre de 2026, con una pantalla por cada página.</p></div>
+  <div class="card cb"><p>Esta app reproduce la <b>Guía ante emergencias hídricas de Paso de la Patria</b>, actualizada el 21 de diciembre de 2026, con una pantalla por cada página.</p></div>
   <div class="card cg"><h3 style="color:var(--navy)">Cómo guardarla en el celular</h3>
     <p style="margin-bottom:8px"><b>Android (Chrome):</b> menú ⋮ → "Agregar a la pantalla principal" o "Instalar app".</p>
     <p><b>iPhone (Safari):</b> botón Compartir → "Agregar a inicio".</p></div>
