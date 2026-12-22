@@ -143,6 +143,15 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
 .col a:first-of-type{border-top:0}
 .col a span{color:var(--cc);font-weight:800;font-size:13px;flex:none}
 .acerca{margin:22px 0 6px;text-align:center;font-size:13px}
+.instbox{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.instbox[hidden]{display:none}
+.instbox .ir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.instbox .it{flex:1 1 170px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;color:var(--ink)}
+.instbox .it b{font-size:16px;color:var(--navy)}
+.instbox button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:800 15px var(--font);cursor:pointer}
+.instbox .ih{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink)}
+.instbox .ih ol{margin:6px 0 0 20px;padding:0}
+.instbox .ih li{margin-bottom:4px}
 </style>
   <div class="cover">
     <div class="pp">PASO DE LA PATRIA</div>
@@ -150,6 +159,14 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
     <p>Qué hacer antes, durante y después de lluvias intensas y crecidas del río Paraná.</p>
     <div class="pills"><span style="background:#2b5a8e">ANTES</span><span style="background:#c4622d">DURANTE</span><span style="background:#4a6b66">DESPUÉS</span><time>Actualizada el 21 de diciembre de 2026</time></div>
     <div class="who">Para vecinos, familias y quienes visitan el Paso.</div>
+  </div>
+
+  <div class="instbox" id="inst" hidden>
+    <div class="ir">
+      <div class="it"><b>Guardá la guía en tu celular</b><span>Se abre como una app y funciona sin internet.</span></div>
+      <button type="button" id="instBtn">Instalar la guía</button>
+    </div>
+    <div class="ih" id="instHelp" hidden></div>
   </div>
 
   <div class="urg">
@@ -664,6 +681,39 @@ ul.b li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;heigh
   window.addEventListener('offline',mapaFallback);
 
   /* Uso sin internet */
+  /* Botón para instalar la guía */
+  (function(){
+    var box=document.getElementById('inst'),btn=document.getElementById('instBtn'),help=document.getElementById('instHelp');
+    if(!box||!btn||!help)return;
+    var ua=navigator.userAgent||'';
+    var standalone=false;try{standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}
+    if(standalone)return;
+    var inApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|Snapchat|Line\/|; wv\)/i.test(ua);
+    var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var android=/Android/i.test(ua);
+    var dp=null,mode='';
+    var HELP={
+      app:'<b>Estás dentro de otra aplicación.</b> Para instalarla, abrí esta página en el navegador:<ol><li>Tocá los tres puntitos (⋮) o el ícono de compartir, arriba o abajo.</li><li>Elegí <b>Abrir en el navegador</b> (Chrome o Safari).</li><li>Ahí tocá <b>Instalar la guía</b>.</li></ol>',
+      ios:'<b>En iPhone, desde Safari:</b><ol><li>Tocá el botón <b>Compartir</b> (el cuadrado con una flecha hacia arriba).</li><li>Deslizá y elegí <b>Agregar a inicio</b>.</li><li>Tocá <b>Agregar</b>.</li></ol>Si no ves esa opción, abrí esta página en Safari.',
+      android:'<b>En Android:</b><ol><li>Tocá los tres puntitos (⋮) del navegador, arriba a la derecha.</li><li>Elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirmá.</li></ol>'
+    };
+    function show(m,label){mode=m;btn.textContent=label;box.hidden=false}
+    function toggleHelp(k){if(help.hidden){help.innerHTML=HELP[k];help.hidden=false}else{help.hidden=true}}
+    if(inApp){show('app','Cómo abrirla')}
+    else if(ios){show('ios','Cómo instalarla')}
+    else{
+      window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;help.hidden=true;show('prompt','Instalar la guía')});
+      if(android){setTimeout(function(){if(!dp)show('android','Cómo instalarla')},2500)}
+    }
+    btn.addEventListener('click',function(){
+      if(mode==='prompt'&&dp){
+        var p=dp;dp=null;
+        try{p.prompt();if(p.userChoice)p.userChoice.then(function(r){if(r&&r.outcome==='accepted')box.hidden=true})}catch(e){toggleHelp('android')}
+      }else if(mode==='app'||mode==='ios'||mode==='android'){toggleHelp(mode)}
+    });
+    window.addEventListener('appinstalled',function(){box.hidden=true});
+  })();
+
   var os=document.getElementById('offlineStatus');
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){
